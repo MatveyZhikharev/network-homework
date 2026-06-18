@@ -1,0 +1,3 @@
+# publish only the site + the vector logo it needs
+assets/*
+!assets/logo-mark.svg
