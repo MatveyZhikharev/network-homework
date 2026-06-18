@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Каталог курсов — БезВышки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Manrope','system-ui','sans-serif'] },
+  colors: { ink:'rgb(var(--bg) / <alpha-value>)', ink2:'rgb(var(--rail) / <alpha-value>)', panel:'rgb(var(--surface) / <alpha-value>)', panel2:'rgb(var(--surface-2) / <alpha-value>)', line:'rgb(var(--line) / <alpha-value>)', fg:'rgb(var(--fg) / <alpha-value>)', brand:'#1C357C', accent:'rgb(var(--accent) / <alpha-value>)', accent2:'rgb(var(--accent2) / <alpha-value>)', ok:'#3fbf7f', warn:'#e0a23a', bad:'#e0574a' },
+}}};
+</script>
+<link rel="stylesheet" href="ui.css">
+<script src="theme.js"></script>
+</head>
+<body class="flex h-screen overflow-hidden font-sans text-fg/90 antialiased">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M51.1 51.1 A27 27 0 1 0 51.1 12.9"/><path d="M45.4 45.4 A19 19 0 1 0 45.4 18.6"/><path d="M39.8 39.8 A11 11 0 1 0 39.8 24.2"/></g><circle cx="32" cy="32" r="3.4" fill="currentColor"/></symbol>
+</svg>
+
+<!-- APP RAIL -->
+<aside class="flex w-[68px] shrink-0 flex-col items-center gap-2 border-r border-line bg-ink2 py-4">
+  <a href="index.html" class="mb-3 grid h-10 w-10 place-items-center rounded-xl text-accent2" title="БезВышки"><svg class="h-7 w-7"><use href="#mark"/></svg></a>
+  <a href="courses.html" data-active="true" class="rail-link grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-fg hover:bg-accent/30" title="Каталог"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></a>
+  <a href="course.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Моё обучение"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM19 3v15"/></svg></a>
+  <a href="profile.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Профиль"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></a>
+  <a href="admin.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Админ-панель"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 2 5-6"/></svg></a>
+  <div class="mt-auto"><div class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg" title="Матвей Жихарев">МЖ</div></div>
+</aside>
+
+<!-- MAIN -->
+<div class="flex min-w-0 flex-1 flex-col">
+  <header class="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-ink2/60 px-6 backdrop-blur">
+    <h1 class="text-lg font-bold">Каталог курсов</h1>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="flex items-center gap-2 rounded-lg border border-line bg-ink px-3 py-2">
+        <svg class="h-4 w-4 text-fg/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Найти курс, навык или профессию" class="w-72 bg-transparent text-sm text-fg placeholder:text-fg/35 outline-none">
+      </div>
+      <button class="relative grid h-10 w-10 place-items-center rounded-lg border border-line text-fg/60 hover:text-fg" title="Уведомления">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg>
+        <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-bad"></span>
+      </button>
+      <div class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg">МЖ</div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto px-6 py-6">
+    <!-- promo banner -->
+    <section class="relative overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-brand via-brand/60 to-ink2 p-7 on-brand">
+      <svg class="pointer-events-none absolute -right-10 -top-16 h-72 w-72 text-fg/10" aria-hidden="true"><use href="#mark"/></svg>
+      <div class="relative max-w-xl">
+        <span class="rounded-full bg-fg/15 px-3 py-1 text-xs font-semibold text-fg">Набор открыт</span>
+        <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-fg">Освойте профессию без диплома вуза</h2>
+        <p class="mt-2 text-sm text-fg/75">18 направлений с практикой, наставником и помощью в трудоустройстве. Первая неделя — бесплатно.</p>
+        <button class="mt-4 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-brand hover:bg-fg/90">Подобрать курс</button>
+      </div>
+    </section>
+
+    <!-- category pills -->
+    <div class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1">
+      <button class="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-semibold text-fg">Все курсы</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Разработка</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Дизайн</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Маркетинг</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Аналитика</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Менеджмент</button>
+      <button class="shrink-0 rounded-full border border-line bg-ink2 px-4 py-2 text-sm text-fg/65 hover:text-fg">Soft skills</button>
+    </div>
+
+    <!-- toolbar -->
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-fg/50"><span class="font-semibold text-fg">18</span> курсов</p>
+      <div class="flex items-center gap-2">
+        <button class="flex items-center gap-2 rounded-lg border border-line bg-ink2 px-3 py-2 text-sm text-fg/70 hover:text-fg"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10M10 18h4"/></svg>Уровень: любой</button>
+        <button class="flex items-center gap-2 rounded-lg border border-line bg-ink2 px-3 py-2 text-sm text-fg/70 hover:text-fg">Сортировка: популярные<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+    </div>
+
+    <!-- course grid -->
+    <div class="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      <!-- enrolled card -->
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-brand to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Для новичков</span>
+          <span class="absolute right-3 top-3 flex items-center gap-1 rounded-md bg-ok px-2 py-1 text-[11px] font-bold text-fg">В процессе</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">Веб-разработка с нуля</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">АК</span>Антон Ковалёв</p>
+          <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-fg/10"><div class="h-full rounded-full bg-accent2" style="width:42%"></div></div>
+          <p class="mt-2 text-xs text-fg/45">Пройдено 62 из 148 уроков</p>
+        </div>
+      </a>
+
+      <!-- normal card template repeated -->
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-[#243a82] to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Для новичков</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">UX/UI дизайн интерфейсов</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">МС</span>Мария Соколова</p>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4 text-xs text-fg/50">
+            <span class="flex items-center gap-3"><span>92 урока</span><span class="flex items-center gap-1 text-warn"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/65">4.9</span></span></span>
+            <span class="font-bold text-fg">от 84 000 ₽</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-[#1a2d6b] to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Средний</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">Аналитика данных: SQL и Python</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">ДВ</span>Дмитрий Власов</p>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4 text-xs text-fg/50">
+            <span class="flex items-center gap-3"><span>110 уроков</span><span class="flex items-center gap-1 text-warn"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/65">4.7</span></span></span>
+            <span class="font-bold text-fg">от 89 000 ₽</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-[#2b2d6e] to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Для новичков</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">Интернет-маркетинг</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">ЕП</span>Елена Петрова</p>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4 text-xs text-fg/50">
+            <span class="flex items-center gap-3"><span>76 уроков</span><span class="flex items-center gap-1 text-warn"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/65">4.8</span></span></span>
+            <span class="font-bold text-fg">от 72 000 ₽</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-[#1c357c] to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Продвинутый</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">Проджект-менеджмент в IT</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">ИМ</span>Игорь Морозов</p>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4 text-xs text-fg/50">
+            <span class="flex items-center gap-3"><span>64 урока</span><span class="flex items-center gap-1 text-warn"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/65">4.6</span></span></span>
+            <span class="font-bold text-fg">от 78 000 ₽</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="course.html" class="group overflow-hidden rounded-2xl border border-line bg-panel transition-colors hover:border-accent2/40">
+        <div class="relative aspect-[16/9] bg-gradient-to-br from-[#22336d] to-ink2">
+          <svg class="absolute -right-6 -top-8 h-40 w-40 text-fg/[0.07]" aria-hidden="true"><use href="#mark"/></svg>
+          <span class="absolute left-3 top-3 rounded-md bg-black/40 px-2 py-1 text-[11px] font-semibold text-fg backdrop-blur">Для новичков</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold">Графический дизайн и брендинг</h3>
+          <p class="mt-1 flex items-center gap-2 text-xs text-fg/50"><span class="grid h-5 w-5 place-items-center rounded-full bg-brand text-[9px] font-bold text-fg">ОК</span>Ольга Кузнецова</p>
+          <div class="mt-4 flex items-center justify-between border-t border-line pt-4 text-xs text-fg/50">
+            <span class="flex items-center gap-3"><span>58 уроков</span><span class="flex items-center gap-1 text-warn"><svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/65">4.9</span></span></span>
+            <span class="font-bold text-fg">от 66 000 ₽</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </main>
+</div>
+</body>
+</html>

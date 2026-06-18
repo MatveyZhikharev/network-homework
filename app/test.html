@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Тест: вёрстка — БезВышки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Manrope','system-ui','sans-serif'] },
+  colors: { ink:'rgb(var(--bg) / <alpha-value>)', ink2:'rgb(var(--rail) / <alpha-value>)', panel:'rgb(var(--surface) / <alpha-value>)', panel2:'rgb(var(--surface-2) / <alpha-value>)', line:'rgb(var(--line) / <alpha-value>)', fg:'rgb(var(--fg) / <alpha-value>)', brand:'#1C357C', accent:'rgb(var(--accent) / <alpha-value>)', accent2:'rgb(var(--accent2) / <alpha-value>)', ok:'#3fbf7f', warn:'#e0a23a', bad:'#e0574a' },
+}}};
+</script>
+<link rel="stylesheet" href="ui.css">
+<script src="theme.js"></script>
+</head>
+<body class="flex h-screen overflow-hidden font-sans text-fg/90 antialiased">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M51.1 51.1 A27 27 0 1 0 51.1 12.9"/><path d="M45.4 45.4 A19 19 0 1 0 45.4 18.6"/><path d="M39.8 39.8 A11 11 0 1 0 39.8 24.2"/></g><circle cx="32" cy="32" r="3.4" fill="currentColor"/></symbol>
+</svg>
+
+<!-- APP RAIL -->
+<aside class="flex w-[68px] shrink-0 flex-col items-center gap-2 border-r border-line bg-ink2 py-4">
+  <a href="index.html" class="mb-3 grid h-10 w-10 place-items-center rounded-xl text-accent2" title="БезВышки"><svg class="h-7 w-7"><use href="#mark"/></svg></a>
+  <a href="courses.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Каталог"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></a>
+  <a href="course.html" data-active="true" class="rail-link grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-fg hover:bg-accent/30" title="Моё обучение"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM19 3v15"/></svg></a>
+  <a href="profile.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Профиль"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></a>
+  <a href="admin.html" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 hover:bg-fg/5 hover:text-fg" title="Админ-панель"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 2 5-6"/></svg></a>
+  <div class="mt-auto"><div class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg" title="Матвей Жихарев">МЖ</div></div>
+</aside>
+
+<!-- MAIN -->
+<div class="flex min-w-0 flex-1 flex-col">
+  <header class="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-ink2/60 px-6 backdrop-blur">
+    <nav class="flex items-center gap-2 text-sm text-fg/50">
+      <a href="course.html" class="hover:text-fg">Веб-разработка</a><span class="text-fg/25">/</span>
+      <span class="hidden text-fg/50 sm:inline">Модуль 2</span><span class="hidden text-fg/25 sm:inline">/</span>
+      <span class="font-medium text-fg">Тест: вёрстка</span>
+    </nav>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="flex items-center gap-2 rounded-lg border border-warn/40 bg-warn/10 px-3 py-2 text-sm font-semibold text-warn">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+        <span class="tabular-nums">12:43</span>
+      </div>
+      <div class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg">МЖ</div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto">
+    <div class="mx-auto grid max-w-[1200px] gap-6 px-6 py-6 lg:grid-cols-[1fr_300px]">
+      <!-- question column -->
+      <div class="min-w-0">
+        <!-- progress -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-extrabold tracking-tight">Тест: вёрстка</h1>
+            <p class="mt-1 text-sm text-fg/50">Проходной балл — 80% · Попытка 2 из 3</p>
+          </div>
+          <span class="rounded-full border border-line bg-ink2 px-3 py-1.5 text-sm font-semibold">Вопрос 3 / 10</span>
+        </div>
+        <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-fg/10"><div class="h-full rounded-full bg-accent2" style="width:30%"></div></div>
+
+        <!-- question card -->
+        <div class="mt-6 rounded-2xl border border-line bg-panel p-6">
+          <div class="flex items-start justify-between gap-4">
+            <h2 class="text-lg font-bold leading-snug">Какое CSS-свойство задаёт основное направление осей во Flexbox-контейнере?</h2>
+            <button class="flex shrink-0 items-center gap-1.5 rounded-lg border border-line px-2.5 py-1.5 text-xs text-fg/55 hover:text-warn" title="Отметить для возврата">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 21V5a2 2 0 0 1 2-2h10l-2 4 2 4H7"/></svg>Флаг
+            </button>
+          </div>
+          <p class="mt-2 text-sm text-fg/45">Выберите один вариант ответа.</p>
+
+          <div class="mt-5 space-y-3">
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-ink2 px-4 py-3.5 transition-colors hover:border-fg/25">
+              <input type="radio" name="q3" class="peer sr-only">
+              <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-fg/25 peer-checked:border-accent2 peer-checked:bg-accent2"><span class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></span></span>
+              <code class="text-sm text-fg/85">display: flex;</code>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-accent2 bg-accent/15 px-4 py-3.5 transition-colors">
+              <input type="radio" name="q3" class="peer sr-only" checked>
+              <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-accent2 bg-accent2"><span class="h-2 w-2 rounded-full bg-white"></span></span>
+              <code class="text-sm text-fg">flex-direction</code>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-ink2 px-4 py-3.5 transition-colors hover:border-fg/25">
+              <input type="radio" name="q3" class="peer sr-only">
+              <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-fg/25 peer-checked:border-accent2 peer-checked:bg-accent2"><span class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></span></span>
+              <code class="text-sm text-fg/85">justify-content</code>
+            </label>
+            <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-ink2 px-4 py-3.5 transition-colors hover:border-fg/25">
+              <input type="radio" name="q3" class="peer sr-only">
+              <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border-2 border-fg/25 peer-checked:border-accent2 peer-checked:bg-accent2"><span class="h-2 w-2 rounded-full bg-white opacity-0 peer-checked:opacity-100"></span></span>
+              <code class="text-sm text-fg/85">align-items</code>
+            </label>
+          </div>
+        </div>
+
+        <!-- actions -->
+        <div class="mt-6 flex items-center justify-between">
+          <button class="flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm text-fg/70 hover:text-fg">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>Назад
+          </button>
+          <div class="flex items-center gap-3">
+            <button class="rounded-xl border border-line px-4 py-2.5 text-sm text-fg/60 hover:text-fg">Пропустить</button>
+            <button class="flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-fg hover:bg-accent2">
+              Далее
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- sidebar: navigator + history -->
+      <aside class="space-y-5">
+        <!-- navigator -->
+        <div class="rounded-2xl border border-line bg-panel p-5">
+          <h3 class="text-sm font-bold">Навигация по вопросам</h3>
+          <div class="mt-3 grid grid-cols-5 gap-2">
+            <button class="qnav grid h-9 place-items-center rounded-lg border text-sm font-semibold" data-state="done">1</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border text-sm font-semibold" data-state="done">2</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border text-sm font-semibold" data-state="current">3</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">4</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border text-sm font-semibold" data-state="flagged">5</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">6</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">7</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">8</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">9</button>
+            <button class="qnav grid h-9 place-items-center rounded-lg border border-line text-sm font-semibold text-fg/50">10</button>
+          </div>
+          <div class="mt-4 space-y-1.5 text-xs text-fg/50">
+            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-ok/50 bg-ok/20"></span>Отвечено — 2</div>
+            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-warn/50 bg-warn/20"></span>Помечено — 1</div>
+            <div class="flex items-center gap-2"><span class="h-3 w-3 rounded border border-line"></span>Без ответа — 7</div>
+          </div>
+          <button class="mt-5 w-full rounded-xl bg-ok/15 py-2.5 text-sm font-bold text-ok hover:bg-ok/25">Завершить тест</button>
+        </div>
+
+        <!-- attempt history -->
+        <div class="rounded-2xl border border-line bg-panel p-5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold">История попыток</h3>
+            <span class="text-xs text-fg/40">2 из 3</span>
+          </div>
+          <ul class="mt-3 space-y-2">
+            <li class="rounded-xl border border-line bg-ink2 p-3">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-sm font-semibold"><span class="grid h-6 w-6 place-items-center rounded-full bg-bad/20 text-bad"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg></span>Попытка 1</span>
+                <span class="text-sm font-bold text-bad">60%</span>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-xs text-fg/45">
+                <span>12 июня, 18:30</span><span>6 / 10 · 09:12</span>
+              </div>
+            </li>
+            <li class="rounded-xl border border-accent2/40 bg-accent/10 p-3">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2 text-sm font-semibold"><span class="grid h-6 w-6 place-items-center rounded-full bg-accent/30 text-accent2"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8"/></svg></span>Попытка 2</span>
+                <span class="rounded-full bg-accent/30 px-2 py-0.5 text-xs font-semibold text-accent2">Сейчас</span>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-xs text-fg/45">
+                <span>Сегодня</span><span>в процессе…</span>
+              </div>
+            </li>
+          </ul>
+          <p class="mt-3 text-xs text-fg/40">Лучший результат сохраняется. Осталась 1 попытка.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+</body>
+</html>

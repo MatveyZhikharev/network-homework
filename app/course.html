@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Веб-разработка — БезВышки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Manrope','system-ui','sans-serif'] },
+  colors: { ink:'rgb(var(--bg) / <alpha-value>)', ink2:'rgb(var(--rail) / <alpha-value>)', panel:'rgb(var(--surface) / <alpha-value>)', panel2:'rgb(var(--surface-2) / <alpha-value>)', line:'rgb(var(--line) / <alpha-value>)', fg:'rgb(var(--fg) / <alpha-value>)', brand:'#1C357C', accent:'rgb(var(--accent) / <alpha-value>)', accent2:'rgb(var(--accent2) / <alpha-value>)', ok:'#3fbf7f', warn:'#e0a23a', bad:'#e0574a' },
+}}};
+</script>
+<link rel="stylesheet" href="ui.css">
+<script src="theme.js"></script>
+</head>
+<body class="flex h-screen overflow-hidden font-sans text-fg/90 antialiased">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <path d="M51.1 51.1 A27 27 0 1 0 51.1 12.9"/><path d="M45.4 45.4 A19 19 0 1 0 45.4 18.6"/><path d="M39.8 39.8 A11 11 0 1 0 39.8 24.2"/>
+    </g><circle cx="32" cy="32" r="3.4" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ============ APP RAIL ============ -->
+<aside class="flex w-[68px] shrink-0 flex-col items-center gap-2 border-r border-line bg-ink2 py-4">
+  <a href="index.html" class="mb-3 grid h-10 w-10 place-items-center rounded-xl text-accent2" title="БезВышки">
+    <svg class="h-7 w-7"><use href="#mark"/></svg>
+  </a>
+  <a href="courses.html" data-active="false" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 transition-colors hover:bg-fg/5 hover:text-fg" title="Каталог курсов">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+  </a>
+  <a href="course.html" data-active="true" class="rail-link grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-fg transition-colors hover:bg-accent/30" title="Моё обучение">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM19 3v15"/></svg>
+  </a>
+  <a href="profile.html" data-active="false" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 transition-colors hover:bg-fg/5 hover:text-fg" title="Профиль">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>
+  </a>
+  <a href="admin.html" data-active="false" class="rail-link grid h-11 w-11 place-items-center rounded-xl text-fg/55 transition-colors hover:bg-fg/5 hover:text-fg" title="Админ-панель">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 2 5-6"/></svg>
+  </a>
+  <div class="mt-auto flex flex-col items-center gap-3">
+    <button class="grid h-11 w-11 place-items-center rounded-xl text-fg/55 transition-colors hover:bg-fg/5 hover:text-fg" title="Настройки">
+      <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H1a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 2.6 7a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 7 2.6h.1A1.6 1.6 0 0 0 8 1.1V1a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 17 2.6a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H23a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+    </button>
+    <button class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg" title="Матвей Жихарев">МЖ</button>
+  </div>
+</aside>
+
+<!-- ============ EXPLORER (course tree) ============ -->
+<aside class="flex w-72 shrink-0 flex-col border-r border-line bg-ink2">
+  <div class="flex items-center justify-between px-4 pt-4">
+    <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-fg/40">Структура курса</span>
+    <button class="grid h-7 w-7 place-items-center rounded-md text-fg/40 hover:bg-fg/5 hover:text-fg" title="Свернуть всё">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 9h16M4 15h16"/></svg>
+    </button>
+  </div>
+  <div class="px-3 pt-3">
+    <div class="flex items-center gap-2 rounded-lg border border-line bg-ink px-3 py-2">
+      <svg class="h-4 w-4 text-fg/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+      <input placeholder="Поиск по структуре" class="w-full bg-transparent text-sm text-fg placeholder:text-fg/35 outline-none">
+    </div>
+  </div>
+
+  <nav class="mt-2 flex-1 overflow-y-auto px-2 pb-4 text-sm">
+    <!-- Module 1 -->
+    <details class="tree" open>
+      <summary class="tree-row flex items-center gap-1.5 rounded-md px-2 py-1.5 text-fg/85">
+        <svg class="chev h-3.5 w-3.5 text-fg/40" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+        <svg class="h-4 w-4 text-accent2" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="font-semibold">Модуль 1. Введение</span>
+      </summary>
+      <div class="ml-3 border-l border-line pl-2">
+        <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="lesson.html">
+          <svg class="h-4 w-4 text-ok" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" opacity=".25"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg>
+          <span class="flex-1 truncate">Что такое веб-разработка</span>
+        </a>
+        <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="lesson.html">
+          <svg class="h-4 w-4 text-ok" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" opacity=".25"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg>
+          <span class="flex-1 truncate">Как устроен интернет</span>
+        </a>
+        <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="test.html">
+          <svg class="h-4 w-4 text-warn" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg>
+          <span class="flex-1 truncate">Тест: основы</span>
+        </a>
+      </div>
+    </details>
+
+    <!-- Module 2 (active) -->
+    <details class="tree" open>
+      <summary class="tree-row flex items-center gap-1.5 rounded-md px-2 py-1.5 text-fg/85">
+        <svg class="chev h-3.5 w-3.5 text-fg/40" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+        <svg class="h-4 w-4 text-accent2" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span class="font-semibold">Модуль 2. HTML и CSS</span>
+      </summary>
+      <div class="ml-3 border-l border-line pl-2">
+        <a class="tree-row active flex items-center gap-2 rounded-md px-2 py-1.5 text-fg" href="lesson.html">
+          <svg class="h-4 w-4 text-accent2" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span class="flex-1 truncate font-medium">Семантика HTML</span>
+        </a>
+        <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="lesson.html">
+          <svg class="h-4 w-4 text-fg/45" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7zM14 3v5h5M9 13h6M9 17h6"/></svg>
+          <span class="flex-1 truncate">Статья: блочная модель</span>
+        </a>
+        <!-- nested folder -->
+        <details class="tree">
+          <summary class="tree-row flex items-center gap-1.5 rounded-md px-2 py-1.5 text-fg/75">
+            <svg class="chev h-3.5 w-3.5 text-fg/40" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+            <svg class="h-4 w-4 text-fg/45" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Flexbox и Grid</span>
+          </summary>
+          <div class="ml-3 border-l border-line pl-2">
+            <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="lesson.html">
+              <svg class="h-4 w-4 text-fg/45" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="flex-1 truncate">Основы Flexbox</span>
+            </a>
+            <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="lesson.html">
+              <svg class="h-4 w-4 text-fg/45" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="flex-1 truncate">CSS Grid на практике</span>
+            </a>
+          </div>
+        </details>
+        <a class="tree-row flex items-center gap-2 rounded-md px-2 py-1.5 text-fg/70" href="test.html">
+          <svg class="h-4 w-4 text-fg/45" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg>
+          <span class="flex-1 truncate">Тест: вёрстка</span>
+        </a>
+      </div>
+    </details>
+
+    <!-- Module 3 locked -->
+    <details class="tree">
+      <summary class="tree-row flex items-center gap-1.5 rounded-md px-2 py-1.5 text-fg/45">
+        <svg class="chev h-3.5 w-3.5 text-fg/30" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+        <svg class="h-4 w-4 text-fg/30" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Модуль 3. JavaScript</span>
+        <svg class="ml-auto h-3.5 w-3.5 text-fg/30" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+      </summary>
+    </details>
+    <details class="tree">
+      <summary class="tree-row flex items-center gap-1.5 rounded-md px-2 py-1.5 text-fg/45">
+        <svg class="chev h-3.5 w-3.5 text-fg/30" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></svg>
+        <svg class="h-4 w-4 text-fg/30" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Модуль 4. Дипломный проект</span>
+        <svg class="ml-auto h-3.5 w-3.5 text-fg/30" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></svg>
+      </summary>
+    </details>
+  </nav>
+
+  <div class="border-t border-line p-4">
+    <div class="flex items-center justify-between text-xs">
+      <span class="text-fg/50">Прогресс курса</span><span class="font-bold text-fg">42%</span>
+    </div>
+    <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-fg/10"><div class="h-full rounded-full bg-accent2" style="width:42%"></div></div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<div class="flex min-w-0 flex-1 flex-col">
+  <!-- topbar -->
+  <header class="flex h-16 shrink-0 items-center gap-4 border-b border-line bg-ink2/60 px-6 backdrop-blur">
+    <nav class="flex items-center gap-2 text-sm text-fg/50">
+      <a href="courses.html" class="hover:text-fg">Каталог</a>
+      <span class="text-fg/25">/</span>
+      <span class="font-medium text-fg">Веб-разработка</span>
+    </nav>
+    <div class="ml-auto flex items-center gap-3">
+      <div class="hidden items-center gap-2 rounded-lg border border-line bg-ink px-3 py-2 md:flex">
+        <svg class="h-4 w-4 text-fg/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+        <input placeholder="Поиск" class="w-40 bg-transparent text-sm text-fg placeholder:text-fg/35 outline-none">
+      </div>
+      <button class="relative grid h-10 w-10 place-items-center rounded-lg border border-line text-fg/60 hover:text-fg" title="Уведомления">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg>
+        <span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-bad"></span>
+      </button>
+      <div class="grid h-9 w-9 place-items-center rounded-full bg-brand text-xs font-bold text-fg">МЖ</div>
+    </div>
+  </header>
+
+  <main class="flex-1 overflow-y-auto">
+    <!-- course header -->
+    <section class="relative overflow-hidden border-b border-line bg-gradient-to-br from-brand/30 via-ink2 to-ink2 px-6 py-7">
+      <svg class="pointer-events-none absolute -right-16 -top-12 h-64 w-64 text-fg/[0.04]" aria-hidden="true"><use href="#mark"/></svg>
+      <div class="relative flex flex-wrap items-end justify-between gap-5">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-2 text-xs">
+            <span class="rounded-full bg-accent/25 px-2.5 py-1 font-semibold text-accent2">Профессия</span>
+            <span class="rounded-full border border-line px-2.5 py-1 text-fg/55">Для новичков</span>
+          </div>
+          <h1 class="mt-3 text-3xl font-extrabold tracking-tight">Веб-разработка с нуля</h1>
+          <p class="mt-2 text-sm text-fg/60">Frontend и backend на реальных проектах. 9 месяцев · 148 уроков · 12 практических работ</p>
+          <div class="mt-4 flex items-center gap-4 text-sm text-fg/55">
+            <span class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand text-[10px] font-bold text-fg">АК</span>Антон Ковалёв</span>
+            <span class="flex items-center gap-1.5 text-warn"><svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.7 5.5 6 .9-4.3 4.2 1 6-5.4-2.8L4.6 17.6l1-6L1.3 7.4l6-.9z"/></svg><span class="text-fg/70">4.8</span></span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="text-right">
+            <div class="text-xs text-fg/45">Пройдено 62 из 148</div>
+            <div class="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-fg/10"><div class="h-full rounded-full bg-accent2" style="width:42%"></div></div>
+          </div>
+          <a href="lesson.html" class="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-fg shadow-lg shadow-brand/30 transition-colors hover:bg-accent2">
+            Продолжить
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="px-6 py-6">
+      <!-- breadcrumb inside course + tag search -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <nav class="flex items-center gap-2 text-sm text-fg/55">
+          <span class="flex items-center gap-1.5"><svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Курс</span>
+          <span class="text-fg/25">/</span>
+          <span class="font-medium text-fg">Модуль 2. HTML и CSS</span>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 rounded-lg border border-line bg-ink2 px-3 py-2">
+            <svg class="h-4 w-4 text-fg/40" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
+            <input placeholder="Поиск по тегам и материалам" class="w-56 bg-transparent text-sm text-fg placeholder:text-fg/35 outline-none">
+          </div>
+          <div class="flex overflow-hidden rounded-lg border border-line">
+            <button class="grid h-9 w-9 place-items-center bg-panel2 text-fg" title="Плитка"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+            <button class="grid h-9 w-9 place-items-center text-fg/45 hover:text-fg" title="Список"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- tag chips -->
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold uppercase tracking-wider text-fg/35">Теги:</span>
+        <button data-on="true" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#html</button>
+        <button data-on="false" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#css</button>
+        <button data-on="false" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#вёрстка</button>
+        <button data-on="false" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#практика</button>
+        <button data-on="false" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#основы</button>
+        <button data-on="false" class="tag-chip rounded-full border border-line bg-ink2 px-3 py-1 text-xs font-medium text-fg/70 transition-colors hover:text-fg">#flexbox</button>
+      </div>
+
+      <!-- blocks grid -->
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <!-- video (current) -->
+        <a href="lesson.html" class="group rounded-2xl border border-accent2/40 bg-panel p-5 ring-1 ring-accent2/20 transition-colors hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-accent/25 text-accent2"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="rounded-full bg-accent/20 px-2.5 py-1 text-[11px] font-semibold text-accent2">Сейчас здесь</span>
+          </div>
+          <h3 class="mt-4 font-bold">Семантика HTML</h3>
+          <p class="mt-1 text-sm text-fg/55">Теги, структура документа и доступность разметки.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45">
+            <span class="flex items-center gap-1"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>14 мин</span>
+            <span>Видео</span>
+          </div>
+        </a>
+        <!-- article -->
+        <a href="lesson.html" class="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-fg/20 hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-fg/5 text-fg/70"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7zM14 3v5h5M9 13h6M9 17h6"/></svg></span>
+            <span class="text-[11px] text-fg/40">Не начато</span>
+          </div>
+          <h3 class="mt-4 font-bold">Блочная модель CSS</h3>
+          <p class="mt-1 text-sm text-fg/55">Margin, padding, border и box-sizing на примерах.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45">
+            <span class="flex items-center gap-1"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>8 мин чтения</span>
+            <span>Статья</span>
+          </div>
+        </a>
+        <!-- folder -->
+        <a href="#" class="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-fg/20 hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-fg/5 text-accent2"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <span class="rounded-full bg-fg/5 px-2.5 py-1 text-[11px] text-fg/50">2 урока</span>
+          </div>
+          <h3 class="mt-4 font-bold">Flexbox и Grid</h3>
+          <p class="mt-1 text-sm text-fg/55">Подпапка с уроками по современной раскладке.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45"><span>Папка</span></div>
+        </a>
+        <!-- test -->
+        <a href="test.html" class="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-fg/20 hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-warn/15 text-warn"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg></span>
+            <span class="rounded-full bg-warn/15 px-2.5 py-1 text-[11px] font-semibold text-warn">Попытка 1/3</span>
+          </div>
+          <h3 class="mt-4 font-bold">Тест: вёрстка</h3>
+          <p class="mt-1 text-sm text-fg/55">10 вопросов с вариантами ответов. Проходной балл — 80%.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45"><span>Тест · 10 вопросов</span></div>
+        </a>
+        <!-- video done -->
+        <a href="lesson.html" class="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-fg/20 hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-fg/5 text-fg/70"><svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="flex items-center gap-1 rounded-full bg-ok/15 px-2.5 py-1 text-[11px] font-semibold text-ok"><svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>Пройдено</span>
+          </div>
+          <h3 class="mt-4 font-bold">Подключение стилей</h3>
+          <p class="mt-1 text-sm text-fg/55">Inline, internal, external CSS и каскад.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45"><span class="flex items-center gap-1"><svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>11 мин</span><span>Видео</span></div>
+        </a>
+        <!-- practice -->
+        <a href="#" class="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-fg/20 hover:bg-panel2">
+          <div class="flex items-center justify-between">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-fg/5 text-accent2"><svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m8 9-3 3 3 3m8-6 3 3-3 3m-2-9-4 12"/></svg></span>
+            <span class="text-[11px] text-fg/40">Не начато</span>
+          </div>
+          <h3 class="mt-4 font-bold">Практика: свёрстай карточку</h3>
+          <p class="mt-1 text-sm text-fg/55">Самостоятельное задание с проверкой наставником.</p>
+          <div class="mt-4 flex items-center gap-3 text-xs text-fg/45"><span>Практика</span></div>
+        </a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  document.querySelectorAll('.tag-chip').forEach(c => c.addEventListener('click', () => {
+    c.dataset.on = c.dataset.on === 'true' ? 'false' : 'true';
+  }));
+</script>
+</body>
+</html>

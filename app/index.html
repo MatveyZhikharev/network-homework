@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Платформа БезВышки — макеты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Manrope','system-ui','sans-serif'] },
+  colors: { ink:'rgb(var(--bg) / <alpha-value>)', ink2:'rgb(var(--rail) / <alpha-value>)', panel:'rgb(var(--surface) / <alpha-value>)', panel2:'rgb(var(--surface-2) / <alpha-value>)', line:'rgb(var(--line) / <alpha-value>)', fg:'rgb(var(--fg) / <alpha-value>)', brand:'#1C357C', accent:'rgb(var(--accent) / <alpha-value>)', accent2:'rgb(var(--accent2) / <alpha-value>)', ok:'#3fbf7f', warn:'#e0a23a', bad:'#e0574a' },
+}}};
+</script>
+<link rel="stylesheet" href="ui.css">
+<script src="theme.js"></script>
+</head>
+<body class="min-h-screen font-sans text-fg/90 antialiased">
+
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M51.1 51.1 A27 27 0 1 0 51.1 12.9"/><path d="M45.4 45.4 A19 19 0 1 0 45.4 18.6"/><path d="M39.8 39.8 A11 11 0 1 0 39.8 24.2"/></g><circle cx="32" cy="32" r="3.4" fill="currentColor"/></symbol>
+</svg>
+
+<div class="relative overflow-hidden">
+  <svg class="pointer-events-none absolute -right-32 -top-32 h-[560px] w-[560px] text-fg/[0.03]" aria-hidden="true"><use href="#mark"/></svg>
+  <div class="mx-auto max-w-6xl px-6 py-14">
+    <!-- header -->
+    <header class="flex flex-wrap items-center justify-between gap-4">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <svg class="h-9 w-9 text-accent2"><use href="#mark"/></svg>
+        <span class="text-xl font-extrabold tracking-tight">Без<span class="text-accent2">Вышки</span></span>
+      </a>
+      <a href="../index.html" class="flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-fg/70 transition-colors hover:text-fg">
+        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/></svg>
+        К лендингу
+      </a>
+    </header>
+
+    <div class="mt-12 max-w-2xl">
+      <span class="inline-flex items-center gap-2 rounded-full border border-accent2/30 bg-accent2/10 px-3 py-1 text-xs font-semibold text-accent2">Дизайн-макеты · UI Kit</span>
+      <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">Интерфейс платформы</h1>
+      <p class="mt-4 text-lg text-fg/60">Экраны LMS-платформы БезВышки в едином тёмном стиле бренда. Кликабельные макеты связаны между собой — можно перемещаться как по живому продукту.</p>
+    </div>
+
+    <!-- screen cards -->
+    <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- catalog -->
+      <a href="courses.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-accent2"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Каталог курсов</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Витрина направлений: категории, поиск, фильтры и карточки курсов с прогрессом.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <!-- course -->
+      <a href="course.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-accent2"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Страница курса</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Дерево структуры в стиле VS Code слева, блоки курса и поиск по тегам в основном окне.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <!-- lesson -->
+      <a href="lesson.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-accent2"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Видеоурок</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Плеер, описание, материалы и навигация «назад / далее» по урокам модуля.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <!-- test -->
+      <a href="test.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-warn/15 text-warn"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5-6"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Тест</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Вопросы с вариантами ответов, навигатор по вопросам и история попыток.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <!-- profile -->
+      <a href="profile.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-accent2"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Профиль студента</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Прогресс, уровень и XP, мои курсы, сертификаты и достижения.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+      <!-- admin -->
+      <a href="admin.html" class="group rounded-2xl border border-line bg-panel p-6 transition-colors hover:border-accent2/40 hover:bg-panel2">
+        <div class="grid h-11 w-11 place-items-center rounded-xl bg-accent/20 text-accent2"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 2 5-6"/></svg></div>
+        <h2 class="mt-5 text-lg font-bold">Админ-панель</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-fg/55">Дашборд с метриками, графиками, таблицей курсов и управлением.</p>
+        <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent2 group-hover:gap-2 transition-all">Открыть<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </a>
+    </div>
+
+    <p class="mt-12 text-sm text-fg/40">Тексты, имена и цифры — заглушки для демонстрации интерфейса. Палитра: #181819 · #1C357C · #FFFFFF · Шрифт: Manrope.</p>
+  </div>
+</div>
+</body>
+</html>

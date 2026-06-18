@@ -1,0 +1,75 @@
+/* ===== Theme tokens (channel triplets for rgb(var() / <alpha>)) ===== */
+:root {
+  color-scheme: dark;
+  --bg: 20 20 22;          /* canvas      */
+  --rail: 24 24 25;        /* rails/topbar*/
+  --surface: 31 32 35;     /* panels      */
+  --surface-2: 38 40 44;   /* raised      */
+  --line: 44 46 51;        /* borders     */
+  --fg: 255 255 255;       /* text        */
+  --accent: 58 91 199;     /* #3a5bc7     */
+  --accent2: 91 124 224;   /* #5b7ce0     */
+  --sb-thumb: #34363c;
+  --sb-thumb-h: #4a4d55;
+}
+html.light {
+  color-scheme: light;
+  --bg: 240 242 245;
+  --rail: 255 255 255;
+  --surface: 255 255 255;
+  --surface-2: 242 244 247;
+  --line: 225 228 233;
+  --fg: 24 24 25;
+  --accent: 28 53 124;     /* brand for stronger contrast on white */
+  --accent2: 40 64 148;
+  --sb-thumb: #c9ccd3;
+  --sb-thumb-h: #b2b6bf;
+}
+
+html, body { background: rgb(var(--bg)); }
+body { color: rgb(var(--fg) / .9); transition: background-color .2s ease, color .2s ease; }
+::selection { background: #1C357C; color: #fff; }
+
+/* keep text white on SOLID coloured components in BOTH themes */
+.bg-brand, .bg-accent, .bg-accent2, .bg-ok, .bg-warn, .bg-bad,
+[class*="bg-black"], .on-brand { --fg: 255 255 255; }
+
+/* ===== scrollbars ===== */
+* { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+*::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-h); background-clip: content-box; }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* ===== VS Code-like tree ===== */
+.tree-row { transition: background-color .15s ease; }
+.tree-row:hover { background: rgb(var(--fg) / .05); }
+.tree-row.active { background: rgb(var(--accent) / .16); box-shadow: inset 2px 0 0 rgb(var(--accent2)); }
+details.tree > summary { list-style: none; cursor: pointer; }
+details.tree > summary::-webkit-details-marker { display: none; }
+details.tree[open] > summary .chev { transform: rotate(90deg); }
+.chev { transition: transform .18s ease; }
+
+/* ===== helpers ===== */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.rail-link { position: relative; }
+.rail-link[data-active="true"]::before { content:''; position:absolute; left:-12px; top:50%; transform:translateY(-50%); height:22px; width:3px; border-radius:9999px; background:rgb(var(--accent2)); }
+.tag-chip[data-on="true"] { background:#1C357C; border-color:#3a5bc7; color:#fff; }
+
+/* ===== quiz navigator ===== */
+.qnav[data-state="done"] { background:rgba(63,191,127,.16); border-color:rgba(63,191,127,.5); color:#7fe0aa; }
+.qnav[data-state="current"] { background:#3a5bc7; border-color:#5b7ce0; color:#fff; }
+.qnav[data-state="flagged"] { background:rgba(224,162,58,.16); border-color:rgba(224,162,58,.5); color:#e6bd6b; }
+html.light .qnav[data-state="done"] { color:#13794a; }
+html.light .qnav[data-state="flagged"] { color:#946312; }
+
+/* ===== theme toggle (injected by theme.js) ===== */
+.theme-toggle { position:fixed; right:18px; bottom:18px; z-index:60; height:44px; width:44px; display:grid; place-items:center; border-radius:9999px; border:1px solid rgb(var(--line)); background:rgb(var(--surface)); color:rgb(var(--fg) / .8); box-shadow:0 8px 24px rgba(0,0,0,.28); cursor:pointer; transition:transform .15s ease, color .2s ease, background-color .2s ease; }
+.theme-toggle:hover { transform:translateY(-2px); color:rgb(var(--fg)); }
+.theme-toggle .sun { display:none; }
+.theme-toggle .moon { display:block; }
+html.light .theme-toggle .sun { display:block; }
+html.light .theme-toggle .moon { display:none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
